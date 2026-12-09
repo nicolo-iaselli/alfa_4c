@@ -242,6 +242,8 @@ footer.end { border-top: 1px solid var(--rule); margin-top: 40px; padding-top: 1
   .stack td.r { text-align: start; }
   .stack td::before { content: attr(data-l); float: inline-start; width: 7em; margin-inline-start: -7.5em; color: var(--muted); font-size: 13px; }
   .stack td:empty { display: none; }
+  .stack td.wide { padding-inline-start: 16px; }
+  .stack td.wide::before { float: none; display: block; width: auto; margin-inline-start: 0; margin-bottom: 2px; }
   .stack .mini, .stack .mini-axis { min-width: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -599,7 +601,7 @@ footer.end { border-top: 1px solid var(--rule); margin-top: 40px; padding-top: 1
   $('rentals').innerHTML = (P.noleggi || []).length ? `<thead><tr><th>Noleggiatore</th><th>Auto</th><th>Prezzi</th><th>Condizioni</th></tr></thead><tbody>${P.noleggi.map(n => `<tr>
       <td data-l="Noleggiatore"><a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.nome)}</b></a><span class="sub">${esc(n.dove)}</span></td>
       <td data-l="Auto">${esc(n.auto)}</td>
-      <td data-l="Prezzi"><span class="prices">${n.prezzi.map(([k, v]) => k ? `<span class="k">${esc(k)}</span><span class="num">${esc(v)}</span>` : `<span style="grid-column: 1 / -1">${esc(v)}</span>`).join('')}</span></td>
+      <td class="wide" data-l="Prezzi"><span class="prices">${n.prezzi.map(([k, v]) => k ? `<span class="k">${esc(k)}</span><span class="num">${esc(v)}</span>` : `<span style="grid-column: 1 / -1">${esc(v)}</span>`).join('')}</span></td>
       <td data-l="Condizioni">${esc(n.condizioni)}</td></tr>`).join('')}</tbody>` : '';
   $('rentals-note').textContent = P.nota_tabella || '';
   $('prova-look').innerHTML = (P.guardare || []).map(x => `<li>${esc(x)}</li>`).join('');
